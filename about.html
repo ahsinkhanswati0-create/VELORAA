@@ -1,0 +1,1555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f6ff">
+
+<title>About Us | VELORA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+    --primary:#7952c8;
+    --primary-dark:#603bb0;
+    --light:#f8f6ff;
+    --purple-light:#eee8ff;
+    --white:#ffffff;
+    --dark:#211b30;
+    --text:#6d6679;
+    --border:#eeeaf5;
+    --shadow:0 10px 35px rgba(65,43,110,.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+.container{
+    width:90%;
+    max-width:1250px;
+    margin:auto;
+}
+
+/* FLOATING BACKGROUND */
+
+.floating-circle{
+    position:fixed;
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    background:rgba(160,120,255,.08);
+    filter:blur(35px);
+    pointer-events:none;
+    z-index:-1;
+    animation:float 8s infinite alternate ease-in-out;
+}
+
+.circle-one{
+    top:20%;
+    left:-90px;
+}
+
+.circle-two{
+    bottom:10%;
+    right:-90px;
+    animation-delay:2s;
+}
+
+@keyframes float{
+    from{transform:translateY(0)}
+    to{transform:translateY(60px)}
+}
+
+/* HEADER */
+
+header{
+    width:100%;
+    background:rgba(255,255,255,.95);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(15px);
+}
+
+.header-inner{
+    min-height:82px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.logo{
+    font-size:29px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:var(--dark);
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:32px;
+}
+
+.nav-links a{
+    font-size:14px;
+    font-weight:600;
+    color:#625b70;
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:var(--primary);
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.icon-link{
+    width:42px;
+    height:42px;
+    background:#f6f2ff;
+    color:var(--primary);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+    position:relative;
+    transition:.3s;
+}
+
+.icon-link:hover{
+    background:var(--primary);
+    color:white;
+    transform:translateY(-3px);
+}
+
+.cart-count{
+    position:absolute;
+    top:-5px;
+    right:-5px;
+    background:#211b30;
+    color:white;
+    width:19px;
+    height:19px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:10px;
+    font-weight:800;
+    border:2px solid white;
+}
+
+.menu-toggle{
+    display:none;
+    border:0;
+    background:transparent;
+    color:var(--dark);
+    font-size:23px;
+}
+
+/* ABOUT HERO */
+
+.about-hero{
+    padding:60px 0 55px;
+}
+
+.about-hero-box{
+    min-height:390px;
+    border-radius:28px;
+    background:
+    linear-gradient(90deg,rgba(29,19,49,.87),rgba(29,19,49,.25)),
+    url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=85');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:60px;
+    color:white;
+}
+
+.about-hero-content{
+    max-width:650px;
+}
+
+.hero-label{
+    display:inline-block;
+    padding:9px 17px;
+    border-radius:30px;
+    background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.3);
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom:22px;
+}
+
+.about-hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(40px,5vw,63px);
+    line-height:1.15;
+    margin-bottom:20px;
+}
+
+.about-hero h1 span{
+    color:#d4baff;
+}
+
+.about-hero p{
+    font-size:15px;
+    line-height:1.9;
+    color:#eee8fa;
+    max-width:520px;
+}
+
+/* BREADCRUMB */
+
+.breadcrumb{
+    padding:0 0 35px;
+    font-size:13px;
+    color:var(--text);
+}
+
+.breadcrumb a{
+    color:var(--primary);
+}
+
+.breadcrumb span{
+    margin:0 9px;
+}
+
+/* LIVE BAR */
+
+.live-section{
+    margin:0 0 65px;
+}
+
+.live-bar{
+    min-height:62px;
+    display:flex;
+    align-items:center;
+    background:#21172f;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(45,24,75,.13);
+}
+
+.live-badge{
+    height:62px;
+    min-width:105px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    background:#7952c8;
+    color:white;
+    font-weight:800;
+    font-size:13px;
+    letter-spacing:1px;
+    z-index:2;
+}
+
+.live-dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:white;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    50%{opacity:.3;box-shadow:0 0 12px white}
+}
+
+.ticker-window{
+    flex:1;
+    overflow:hidden;
+    white-space:nowrap;
+}
+
+.ticker-track{
+    display:flex;
+    width:max-content;
+    animation:ticker 28s linear infinite;
+}
+
+.ticker-track:hover{
+    animation-play-state:paused;
+}
+
+.ticker-group{
+    display:flex;
+    align-items:center;
+    gap:45px;
+    padding-left:35px;
+    padding-right:45px;
+    color:#eee7ff;
+    font-size:13px;
+    font-weight:600;
+}
+
+.ticker-group span::before{
+    content:"✦";
+    color:#bda1ff;
+    margin-right:12px;
+}
+
+@keyframes ticker{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+}
+
+/* SECTION HEADINGS */
+
+.section{
+    padding:35px 0 75px;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:42px;
+}
+
+.section-heading .sub{
+    color:var(--primary);
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:3px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.section-heading h2{
+    font-family:'Playfair Display',serif;
+    font-size:38px;
+    margin-bottom:12px;
+}
+
+.section-heading p{
+    font-size:14px;
+    color:var(--text);
+    line-height:1.9;
+}
+
+/* OUR STORY */
+
+.story-section{
+    padding:25px 0 85px;
+}
+
+.story-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:65px;
+    align-items:center;
+}
+
+.story-image{
+    position:relative;
+}
+
+.story-image img{
+    width:100%;
+    height:460px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+.story-tag{
+    position:absolute;
+    bottom:25px;
+    right:-20px;
+    background:white;
+    padding:23px 28px;
+    border-radius:13px;
+    box-shadow:var(--shadow);
+    text-align:center;
+}
+
+.story-tag i{
+    font-size:25px;
+    color:var(--primary);
+    margin-bottom:9px;
+}
+
+.story-tag h3{
+    font-size:14px;
+}
+
+.story-tag p{
+    font-size:11px;
+    color:var(--text);
+    margin-top:5px;
+}
+
+.story-content .sub{
+    color:var(--primary);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+.story-content h2{
+    font-family:'Playfair Display',serif;
+    font-size:39px;
+    line-height:1.25;
+    margin-bottom:22px;
+}
+
+.story-content h2 span{
+    color:var(--primary);
+}
+
+.story-content p{
+    color:var(--text);
+    font-size:14px;
+    line-height:2;
+    margin-bottom:17px;
+}
+
+.story-button{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    margin-top:10px;
+    padding:14px 24px;
+    background:var(--primary);
+    color:white;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.story-button:hover{
+    background:var(--primary-dark);
+    transform:translateY(-3px);
+}
+
+/* VALUES */
+
+.values-section{
+    background:white;
+    padding:80px 0;
+}
+
+.values-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:23px;
+}
+
+.value-card{
+    background:#fcfaff;
+    border:1px solid var(--border);
+    padding:32px 24px;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.value-card:hover{
+    transform:translateY(-7px);
+    box-shadow:var(--shadow);
+}
+
+.value-icon{
+    width:58px;
+    height:58px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--purple-light);
+    color:var(--primary);
+    border-radius:14px;
+    font-size:23px;
+    margin-bottom:23px;
+}
+
+.value-card h3{
+    font-size:17px;
+    margin-bottom:12px;
+}
+
+.value-card p{
+    font-size:13px;
+    color:var(--text);
+    line-height:1.9;
+}
+
+/* QUALITY SECTION */
+
+.quality-section{
+    padding:85px 0;
+}
+
+.quality-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:55px;
+    align-items:center;
+}
+
+.quality-content h2{
+    font-family:'Playfair Display',serif;
+    font-size:38px;
+    line-height:1.3;
+    margin-bottom:20px;
+}
+
+.quality-content h2 span{
+    color:var(--primary);
+}
+
+.quality-content>p{
+    color:var(--text);
+    font-size:14px;
+    line-height:2;
+    margin-bottom:25px;
+}
+
+.quality-list{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.quality-item{
+    display:flex;
+    gap:15px;
+    align-items:flex-start;
+}
+
+.quality-item i{
+    width:39px;
+    height:39px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--purple-light);
+    color:var(--primary);
+    border-radius:50%;
+}
+
+.quality-item h3{
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.quality-item p{
+    font-size:12px;
+    color:var(--text);
+    line-height:1.8;
+}
+
+.quality-image img{
+    width:100%;
+    height:480px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+/* MISSION AND VISION */
+
+.mission-section{
+    background:white;
+    padding:80px 0;
+}
+
+.mission-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.mission-card{
+    padding:40px;
+    border-radius:17px;
+    background:#faf8ff;
+    border:1px solid var(--border);
+    transition:.3s;
+}
+
+.mission-card:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow);
+}
+
+.mission-card i{
+    color:var(--primary);
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.mission-card h3{
+    font-family:'Playfair Display',serif;
+    font-size:25px;
+    margin-bottom:15px;
+}
+
+.mission-card p{
+    color:var(--text);
+    font-size:14px;
+    line-height:2;
+}
+
+/* CUSTOMER COMMITMENT */
+
+.commitment-section{
+    padding:85px 0;
+}
+
+.commitment-box{
+    border-radius:22px;
+    padding:65px 35px;
+    text-align:center;
+    background:
+    linear-gradient(rgba(39,24,65,.86),rgba(39,24,65,.86)),
+    url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=85');
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+.commitment-box .sub{
+    color:#cdb7ff;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+.commitment-box h2{
+    font-family:'Playfair Display',serif;
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.commitment-box p{
+    color:#eee8fa;
+    max-width:650px;
+    margin:0 auto 27px;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.primary-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding:15px 27px;
+    background:var(--primary);
+    color:white;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.primary-btn:hover{
+    background:var(--primary-dark);
+    transform:translateY(-3px);
+}
+
+/* FOOTER */
+
+footer{
+    background:#21172f;
+    color:white;
+    padding:65px 0 0;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:35px;
+    padding-bottom:50px;
+}
+
+.footer-logo{
+    font-size:29px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:18px;
+}
+
+.footer-logo span{
+    color:#b99aff;
+}
+
+.footer-about p{
+    font-size:13px;
+    color:#c2b9d2;
+    line-height:1.9;
+    max-width:290px;
+}
+
+.footer-col h3{
+    font-size:15px;
+    margin-bottom:22px;
+}
+
+.footer-col a{
+    display:block;
+    color:#c2b9d2;
+    font-size:13px;
+    margin-bottom:14px;
+    transition:.3s;
+}
+
+.footer-col a:hover{
+    color:#c8aaff;
+    padding-left:5px;
+}
+
+.social-links{
+    display:flex;
+    gap:12px;
+    margin-top:22px;
+}
+
+.social-links a{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:#38294c;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    transition:.3s;
+}
+
+.social-links a:hover{
+    background:var(--primary);
+}
+
+.footer-bottom{
+    border-top:1px solid #40344f;
+    padding:22px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    color:#c2b9d2;
+    font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .story-grid,
+    .quality-grid{
+        gap:35px;
+    }
+
+    .footer-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .values-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:750px){
+
+    .header-inner{
+        min-height:72px;
+    }
+
+    .menu-toggle{
+        display:block;
+        order:3;
+    }
+
+    .logo{
+        font-size:24px;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:72px;
+        left:0;
+        width:100%;
+        background:white;
+        padding:25px 5%;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:22px;
+        border-bottom:1px solid var(--border);
+        box-shadow:var(--shadow);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .header-actions{
+        gap:10px;
+    }
+
+    .icon-link{
+        width:36px;
+        height:36px;
+        font-size:15px;
+    }
+
+    .about-hero{
+        padding:30px 0;
+    }
+
+    .about-hero-box{
+        min-height:340px;
+        padding:35px 25px;
+    }
+
+    .story-grid,
+    .quality-grid{
+        grid-template-columns:1fr;
+    }
+
+    .story-image img,
+    .quality-image img{
+        height:350px;
+    }
+
+    .story-tag{
+        right:10px;
+    }
+
+    .values-grid{
+        grid-template-columns:1fr;
+    }
+
+    .mission-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-heading h2{
+        font-size:30px;
+    }
+
+    .story-content h2,
+    .quality-content h2{
+        font-size:32px;
+    }
+
+    .commitment-box h2{
+        font-size:32px;
+    }
+}
+
+@media(max-width:480px){
+
+    .container{
+        width:92%;
+    }
+
+    .about-hero-box{
+        padding:25px;
+    }
+
+    .about-hero h1{
+        font-size:38px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+        gap:25px 15px;
+    }
+
+    .footer-about{
+        grid-column:1/-1;
+    }
+
+    .footer-bottom{
+        justify-content:center;
+        text-align:center;
+    }
+
+    .mission-card{
+        padding:27px;
+    }
+
+    .live-badge{
+        min-width:75px;
+        font-size:11px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-circle circle-one"></div>
+<div class="floating-circle circle-two"></div>
+
+<!-- HEADER -->
+
+<header>
+    <div class="container header-inner">
+
+        <a href="index.html" class="logo">
+            VELORA<span>.</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html" class="active">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <a href="login.html" class="icon-link" title="Login">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a href="cart.html" class="icon-link" title="Shopping Cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="about-hero">
+    <div class="container">
+
+        <div class="about-hero-box">
+
+            <div class="about-hero-content">
+
+                <span class="hero-label">
+                    GET TO KNOW VELORA
+                </span>
+
+                <h1>
+                    More Than Shopping,
+                    <span>It's An Experience.</span>
+                </h1>
+
+                <p>
+                    Welcome to VELORA, where modern style,
+                    thoughtful selections and a better shopping
+                    experience come together.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- BREADCRUMB -->
+
+<div class="container breadcrumb">
+    <a href="index.html">Home</a>
+    <span>/</span>
+    About Us
+</div>
+
+<!-- LIVE BAR -->
+
+<section class="live-section">
+    <div class="container">
+
+        <div class="live-bar">
+
+            <div class="live-badge">
+                <span class="live-dot"></span>
+                LIVE
+            </div>
+
+            <div class="ticker-window">
+
+                <div class="ticker-track">
+
+                    <div class="ticker-group">
+                        <span>Welcome to VELORA</span>
+                        <span>Quality Meets Modern Style</span>
+                        <span>Your Shopping Journey Matters</span>
+                        <span>Discover Something Special</span>
+                    </div>
+
+                    <div class="ticker-group" aria-hidden="true">
+                        <span>Welcome to VELORA</span>
+                        <span>Quality Meets Modern Style</span>
+                        <span>Your Shopping Journey Matters</span>
+                        <span>Discover Something Special</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- OUR STORY -->
+
+<section class="story-section">
+    <div class="container">
+
+        <div class="story-grid">
+
+            <div class="story-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85"
+                    alt="VELORA Shopping Experience"
+                >
+
+                <div class="story-tag">
+                    <i class="fa-solid fa-gem"></i>
+                    <h3>Style & Quality</h3>
+                    <p>Our Shopping Philosophy</p>
+                </div>
+
+            </div>
+
+            <div class="story-content">
+
+                <div class="sub">OUR STORY</div>
+
+                <h2>
+                    The Story Behind
+                    <span>VELORA.</span>
+                </h2>
+
+                <p>
+                    VELORA was created with a simple idea:
+                    shopping should feel easy, enjoyable and inspiring.
+                    We believe that finding the right products should
+                    be a pleasant experience.
+                </p>
+
+                <p>
+                    Our vision is to bring together thoughtfully
+                    selected products across different lifestyle
+                    categories, making it easier for customers
+                    to discover items they love.
+                </p>
+
+                <p>
+                    Every part of our brand is designed around
+                    simplicity, style, quality and customer satisfaction.
+                    We want VELORA to be more than a store —
+                    we want it to be a place customers enjoy visiting.
+                </p>
+
+                <a href="shop.html" class="story-button">
+                    Explore Our Store
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- VALUES -->
+
+<section class="values-section">
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="sub">WHAT WE BELIEVE</div>
+
+            <h2>Our Core Values</h2>
+
+            <p>
+                The principles that guide everything we do at VELORA.
+            </p>
+
+        </div>
+
+        <div class="values-grid">
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+
+                <h3>Quality First</h3>
+
+                <p>
+                    We aim to offer thoughtfully selected products
+                    with attention to quality, usefulness and value.
+                </p>
+
+            </div>
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+
+                <h3>Customer Happiness</h3>
+
+                <p>
+                    Our customers matter. We want every interaction
+                    with VELORA to feel welcoming and helpful.
+                </p>
+
+            </div>
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <h3>Modern Style</h3>
+
+                <p>
+                    We celebrate modern lifestyles and products
+                    that combine style with everyday usefulness.
+                </p>
+
+            </div>
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    <i class="fa-solid fa-handshake"></i>
+                </div>
+
+                <h3>Trust & Transparency</h3>
+
+                <p>
+                    We believe in clear product information,
+                    honest communication and reliable service.
+                </p>
+
+            </div>
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+
+                <h3>Continuous Improvement</h3>
+
+                <p>
+                    We believe a great shopping experience
+                    can always become better through learning.
+                </p>
+
+            </div>
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+
+                <h3>Thoughtful Choices</h3>
+
+                <p>
+                    We aim to make product discovery simple
+                    through careful selections and useful details.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- QUALITY -->
+
+<section class="quality-section">
+    <div class="container">
+
+        <div class="quality-grid">
+
+            <div class="quality-content">
+
+                <div class="section-heading" style="text-align:left;margin-bottom:25px">
+
+                    <div class="sub">OUR COMMITMENT</div>
+
+                    <h2>
+                        Quality Is At The
+                        <span>Heart Of VELORA.</span>
+                    </h2>
+
+                    <p>
+                        We believe a great product experience starts
+                        with thoughtful selection and continues
+                        with helpful service.
+                    </p>
+
+                </div>
+
+                <div class="quality-list">
+
+                    <div class="quality-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <div>
+                            <h3>Thoughtful Product Selection</h3>
+                            <p>
+                                We aim to feature products that offer
+                                style, usefulness and value.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="quality-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <div>
+                            <h3>Clear Product Information</h3>
+                            <p>
+                                We want customers to understand
+                                what they are choosing before ordering.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="quality-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <div>
+                            <h3>Customer-Focused Service</h3>
+                            <p>
+                                We value helpful communication
+                                throughout the shopping journey.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="quality-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <div>
+                            <h3>Better Shopping Experience</h3>
+                            <p>
+                                We continuously aim to improve
+                                the way customers shop with us.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="quality-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85"
+                    alt="Fashion and Product Quality"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- MISSION AND VISION -->
+
+<section class="mission-section">
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="sub">OUR DIRECTION</div>
+
+            <h2>Mission & Vision</h2>
+
+            <p>
+                What inspires us today and what we aim to build tomorrow.
+            </p>
+
+        </div>
+
+        <div class="mission-grid">
+
+            <div class="mission-card">
+
+                <i class="fa-solid fa-bullseye"></i>
+
+                <h3>Our Mission</h3>
+
+                <p>
+                    Our mission is to create a simple, enjoyable
+                    and customer-focused online shopping experience.
+                    We aim to bring thoughtfully selected products
+                    together with clear information, convenient browsing
+                    and helpful customer support.
+                </p>
+
+            </div>
+
+            <div class="mission-card">
+
+                <i class="fa-solid fa-eye"></i>
+
+                <h3>Our Vision</h3>
+
+                <p>
+                    Our vision is to grow VELORA into a trusted
+                    lifestyle shopping destination where customers
+                    can discover quality products, enjoy modern
+                    convenience and feel confident in their choices.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CUSTOMER COMMITMENT -->
+
+<section class="commitment-section">
+    <div class="container">
+
+        <div class="commitment-box">
+
+            <div class="sub">THE VELORA PROMISE</div>
+
+            <h2>Your Experience Matters.</h2>
+
+            <p>
+                We are committed to making every visit to VELORA
+                simple, enjoyable and inspiring. Discover products
+                you love and experience shopping with confidence.
+            </p>
+
+            <a href="shop.html" class="primary-btn">
+                Start Shopping
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+
+                <div class="footer-logo">
+                    VELORA<span>.</span>
+                </div>
+
+                <p>
+                    Discover modern shopping with VELORA.
+                    Explore quality products and enjoy a
+                    beautiful shopping experience.
+                </p>
+
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Customer Care</h3>
+                <a href="contact.html">Contact Support</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="login.html">My Account</a>
+                <a href="shop.html">All Products</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Information</h3>
+                <a href="about.html">Our Story</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Shipping Information</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> VELORA. All Rights Reserved.</p>
+            <p>Designed for a Better Shopping Experience.</p>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+
+/* MOBILE MENU */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click",function(){
+
+    navLinks.classList.toggle("show");
+
+    const icon = menuToggle.querySelector("i");
+
+    icon.classList.toggle("fa-bars");
+    icon.classList.toggle("fa-xmark");
+
+});
+
+
+/* CART SYSTEM */
+
+function getCart(){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem("veloraCart")
+        ) || [];
+
+    }catch(error){
+
+        return [];
+
+    }
+
+}
+
+
+/* CART COUNTER */
+
+function updateCartCounter(){
+
+    const cart = getCart();
+
+    const totalItems = cart.reduce(function(total,item){
+
+        return total + Number(item.quantity || 1);
+
+    },0);
+
+    document.getElementById("cartCount").textContent =
+        totalItems;
+
+}
+
+
+/* CART LIVE UPDATE */
+
+window.addEventListener("storage",function(event){
+
+    if(event.key === "veloraCart"){
+
+        updateCartCounter();
+
+    }
+
+});
+
+
+/* INITIALIZE */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+updateCartCounter();
+
+</script>
+
+</body>
+</html>

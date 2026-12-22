@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | VELORA</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#f7f2ff,#e9ddff,#fff);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:35px;
+color:#302447;
+}
+
+.login-wrapper{
+width:100%;
+max-width:1150px;
+min-height:650px;
+display:grid;
+grid-template-columns:1fr 1fr;
+background:white;
+border-radius:28px;
+overflow:hidden;
+box-shadow:0 25px 80px rgba(78,45,120,.16);
+}
+
+.login-visual{
+position:relative;
+min-height:650px;
+overflow:hidden;
+background:#39264f;
+}
+
+.visual-slider{position:absolute;inset:0}
+
+.slide{
+position:absolute;
+inset:0;
+background-size:cover;
+background-position:center;
+opacity:0;
+transform:scale(1.08);
+transition:opacity 1.2s ease,transform 6s ease;
+}
+
+.slide.active{opacity:1;transform:scale(1)}
+
+.slide-one{background-image:url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85")}
+.slide-two{background-image:url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85")}
+.slide-three{background-image:url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85")}
+
+.visual-overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(180deg,rgba(25,12,42,.48),rgba(35,16,58,.25),rgba(25,12,42,.88));
+z-index:1;
+}
+
+.visual-content{
+position:absolute;
+inset:0;
+z-index:2;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+padding:45px;
+color:white;
+}
+
+.visual-logo{font-size:30px;font-weight:900;letter-spacing:5px}
+.visual-middle{max-width:430px}
+
+.visual-tag{
+display:inline-block;
+padding:9px 16px;
+border:1px solid rgba(255,255,255,.55);
+border-radius:30px;
+font-size:11px;
+letter-spacing:2px;
+margin-bottom:22px;
+backdrop-filter:blur(10px);
+}
+
+.visual-middle h1{
+font-size:48px;
+line-height:1.15;
+margin-bottom:20px;
+font-weight:800;
+}
+
+.visual-middle h1 span{color:#d5b8ff}
+
+.visual-middle p{
+color:#eee4f8;
+font-size:15px;
+line-height:1.8;
+max-width:390px;
+}
+
+.visual-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+}
+
+.visual-features{display:flex;gap:10px;flex-wrap:wrap}
+
+.feature-chip{
+padding:10px 13px;
+border-radius:30px;
+background:rgba(255,255,255,.14);
+border:1px solid rgba(255,255,255,.2);
+font-size:12px;
+backdrop-filter:blur(10px);
+}
+
+.slider-dots{display:flex;gap:8px}
+.dot{width:9px;height:9px;background:rgba(255,255,255,.5);border-radius:20px;transition:.3s}
+.dot.active{width:27px;background:#d4b4ff}
+
+.login-form-section{
+display:flex;
+justify-content:center;
+align-items:center;
+padding:55px;
+background:linear-gradient(145deg,#fff,#fcf9ff);
+}
+
+.login-box{width:100%;max-width:390px}
+.form-top{margin-bottom:38px}
+
+.form-logo{
+font-size:23px;
+letter-spacing:4px;
+font-weight:900;
+color:#8963c7;
+margin-bottom:35px;
+}
+
+.welcome-label{
+color:#9874ca;
+font-size:12px;
+font-weight:bold;
+letter-spacing:2px;
+text-transform:uppercase;
+margin-bottom:12px;
+}
+
+.login-box h2{font-size:36px;color:#302447;margin-bottom:12px}
+
+.form-description{color:#91869e;font-size:14px;line-height:1.7}
+.form-group{margin-bottom:23px}
+
+.form-group label{
+display:block;
+font-size:13px;
+font-weight:bold;
+color:#514365;
+margin-bottom:10px;
+}
+
+.input-wrap{position:relative}
+
+.input-wrap input{
+width:100%;
+height:54px;
+padding:0 17px;
+border:1px solid #e8def5;
+border-radius:12px;
+outline:none;
+font-size:14px;
+background:#fff;
+color:#302447;
+transition:.3s;
+}
+
+.input-wrap input:focus{
+border-color:#9871d6;
+box-shadow:0 0 0 4px rgba(152,113,214,.10);
+}
+
+.input-wrap input::placeholder{color:#b2a8bf}
+
+.password-toggle{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+border:none;
+background:transparent;
+color:#9275b9;
+cursor:pointer;
+font-size:12px;
+font-weight:bold;
+}
+
+.form-options{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:4px 0 25px;
+font-size:12px;
+color:#8c819b;
+}
+
+.remember{display:flex;align-items:center;gap:7px}
+
+.login-button{
+width:100%;
+height:55px;
+border:none;
+border-radius:13px;
+background:linear-gradient(135deg,#a782e7,#7950bd);
+color:white;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 9px 20px rgba(137,97,199,.24);
+transition:.3s;
+}
+
+.login-button:hover{
+transform:translateY(-2px);
+box-shadow:0 13px 25px rgba(137,97,199,.32);
+}
+
+.login-button:active{transform:scale(.98)}
+.login-button:disabled{opacity:.65;cursor:not-allowed;transform:none}
+
+#message{
+text-align:center;
+margin-top:17px;
+font-size:13px;
+min-height:18px;
+line-height:1.5;
+}
+
+.security-note{
+margin-top:30px;
+padding:15px;
+background:#f7f2ff;
+border-radius:12px;
+display:flex;
+align-items:center;
+gap:12px;
+color:#8065aa;
+font-size:12px;
+line-height:1.5;
+}
+
+.security-icon{font-size:22px}
+.back-home{text-align:center;margin-top:28px}
+
+.back-home a{
+text-decoration:none;
+color:#8a65c5;
+font-size:13px;
+font-weight:bold;
+}
+
+.back-home a:hover{color:#5e3d98}
+
+@media(max-width:850px){
+body{padding:20px}
+.login-wrapper{grid-template-columns:1fr;max-width:550px}
+.login-visual{min-height:390px}
+.visual-content{padding:30px}
+.visual-middle h1{font-size:35px}
+.login-form-section{padding:45px 30px}
+}
+
+@media(max-width:480px){
+body{padding:12px}
+.login-wrapper{border-radius:20px}
+.login-visual{min-height:340px}
+.visual-content{padding:23px}
+.visual-middle h1{font-size:29px}
+.visual-middle p{font-size:13px}
+.visual-logo{font-size:24px}
+.visual-bottom{align-items:flex-end;flex-direction:column}
+.login-form-section{padding:38px 23px}
+.login-box h2{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+<div class="login-visual">
+
+<div class="visual-slider">
+<div class="slide slide-one active"></div>
+<div class="slide slide-two"></div>
+<div class="slide slide-three"></div>
+</div>
+
+<div class="visual-overlay"></div>
+
+<div class="visual-content">
+
+<div class="visual-logo">VELORA.</div>
+
+<div class="visual-middle">
+<div class="visual-tag">THE VELORA EXPERIENCE</div>
+
+<h1>Welcome Back to <span>VELORA.</span></h1>
+
+<p>
+Where elegance meets simplicity.
+Manage your store, discover your business
+insights and create a premium shopping
+experience for your customers.
+</p>
+</div>
+
+<div class="visual-bottom">
+<div class="visual-features">
+<div class="feature-chip">✦ Secure Access</div>
+<div class="feature-chip">✧ Premium Experience</div>
+</div>
+
+<div class="slider-dots">
+<div class="dot active"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="login-form-section">
+<div class="login-box">
+
+<div class="form-top">
+<div class="form-logo">VELORA.</div>
+<div class="welcome-label">ADMINISTRATION</div>
+<h2>Welcome Back!</h2>
+<p class="form-description">
+Sign in to access your VELORA store management dashboard.
+</p>
+</div>
+
+<form id="loginForm">
+
+<div class="form-group">
+<label for="username">Email Address</label>
+<div class="input-wrap">
+<input type="email" id="username"
+placeholder="Enter your admin email"
+autocomplete="username" required>
+</div>
+</div>
+
+<div class="form-group">
+<label for="password">Password</label>
+<div class="input-wrap">
+<input type="password" id="password"
+placeholder="Enter your password"
+autocomplete="current-password" required>
+
+<button type="button" class="password-toggle" id="togglePassword">SHOW</button>
+</div>
+</div>
+
+<div class="form-options">
+<div class="remember">
+<span>🔒</span>
+Secure Admin Login
+</div>
+<span>Admin Access Only</span>
+</div>
+
+<button type="submit" class="login-button" id="loginButton">
+Login to Dashboard →
+</button>
+
+</form>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="security-note">
+<div class="security-icon">🔒</div>
+<div>
+<strong>Secure Admin Access</strong><br>
+This area is reserved for authorized store administrators.
+</div>
+</div>
+
+<div class="back-home">
+<a href="index.html">← Back to Home</a>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL="https://evadmrssynparenwtggk.supabase.co";
+const SUPABASE_KEY="sb_publishable_cBSVgZ6UfyV9vUEvz1nFoQ_SZMmY7wI";
+const ADMIN_UID = "9ed89b7f-def9-4d57-bb35-0fa56f502139";
+
+const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const loginForm=document.getElementById("loginForm");
+const message=document.getElementById("message");
+const loginButton=document.getElementById("loginButton");
+
+let checkingSession=true;
+
+async function checkExistingSession(){
+try{
+const {data,error}=await supabaseClient.auth.getSession();
+
+if(error)throw error;
+
+const session=data.session;
+
+if(session && session.user.id===ADMIN_UID){
+window.location.replace("dashboard.html");
+return;
+}
+
+if(session && session.user.id!==ADMIN_UID){
+await supabaseClient.auth.signOut();
+}
+
+}catch(error){
+console.error("Session check:",error);
+}finally{
+checkingSession=false;
+}
+}
+
+checkExistingSession();
+
+loginForm.addEventListener("submit",async function(e){
+e.preventDefault();
+
+if(checkingSession){
+message.style.color="#8963c7";
+message.textContent="Please wait while we check your session.";
+return;
+}
+
+const email=document.getElementById("username").value.trim();
+const password=document.getElementById("password").value;
+
+message.style.color="#8963c7";
+message.textContent="Verifying your admin account...";
+
+loginButton.disabled=true;
+loginButton.textContent="Please wait...";
+
+try{
+const {data,error}=await supabaseClient.auth.signInWithPassword({
+email,
+password
+});
+
+if(error)throw error;
+
+if(!data.user || data.user.id!==ADMIN_UID){
+await supabaseClient.auth.signOut();
+throw new Error("This account is not authorized to access the admin dashboard.");
+}
+
+message.style.color="#26834a";
+message.textContent="Login successful! Opening dashboard...";
+loginButton.textContent="Login Successful ✓";
+
+window.location.replace("dashboard.html");
+
+}catch(error){
+message.style.color="#d04465";
+
+if(error.message.toLowerCase().includes("invalid login credentials")){
+message.textContent="Incorrect email or password. Please try again.";
+}else{
+message.textContent=error.message||"Login failed. Please try again.";
+}
+
+loginButton.disabled=false;
+loginButton.textContent="Login to Dashboard →";
+}
+});
+
+document.getElementById("togglePassword").addEventListener("click",function(){
+const passwordInput=document.getElementById("password");
+
+if(passwordInput.type==="password"){
+passwordInput.type="text";
+this.textContent="HIDE";
+}else{
+passwordInput.type="password";
+this.textContent="SHOW";
+}
+});
+
+const slides=document.querySelectorAll(".slide");
+const dots=document.querySelectorAll(".dot");
+let currentSlide=0;
+
+function changeSlide(){
+slides[currentSlide].classList.remove("active");
+dots[currentSlide].classList.remove("active");
+
+currentSlide=(currentSlide+1)%slides.length;
+
+slides[currentSlide].classList.add("active");
+dots[currentSlide].classList.add("active");
+}
+
+setInterval(changeSlide,4500);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | VELORA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --primary:#7952c8;
+    --primary-dark:#603bb0;
+    --light:#f8f6ff;
+    --purple-light:#eee8ff;
+    --white:#ffffff;
+    --dark:#211b30;
+    --text:#6d6679;
+    --border:#eeeaf5;
+    --shadow:0 15px 45px rgba(76,48,130,.09);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,input,textarea,select{
+    font:inherit;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* BACKGROUND EFFECTS */
+
+.background-circle{
+    position:fixed;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:rgba(121,82,200,.07);
+    filter:blur(70px);
+    z-index:-1;
+    pointer-events:none;
+}
+
+.circle-one{
+    top:150px;
+    left:-150px;
+}
+
+.circle-two{
+    right:-150px;
+    bottom:100px;
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+}
+
+.navbar{
+    min-height:82px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.logo{
+    font-size:29px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:var(--dark);
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:32px;
+}
+
+.nav-links a{
+    color:var(--text);
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:var(--primary);
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.icon-btn{
+    width:42px;
+    height:42px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:1px solid var(--border);
+    background:var(--white);
+    border-radius:50%;
+    color:var(--dark);
+    cursor:pointer;
+    position:relative;
+    transition:.3s;
+}
+
+.icon-btn:hover{
+    color:var(--primary);
+    border-color:var(--primary);
+    transform:translateY(-2px);
+}
+
+.cart-count{
+    position:absolute;
+    top:-5px;
+    right:-5px;
+    min-width:19px;
+    height:19px;
+    border-radius:50%;
+    background:var(--primary);
+    color:white;
+    font-size:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    padding:0 4px;
+}
+
+.login-btn{
+    background:var(--primary);
+    color:white;
+    padding:12px 20px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    background:var(--primary-dark);
+    transform:translateY(-2px);
+}
+
+.menu-toggle{
+    display:none;
+    border:0;
+    background:none;
+    font-size:23px;
+    color:var(--dark);
+    cursor:pointer;
+}
+
+/* HERO */
+
+.contact-hero{
+    min-height:340px;
+    display:flex;
+    align-items:center;
+    text-align:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    background:
+    linear-gradient(rgba(35,24,58,.68),rgba(35,24,58,.72)),
+    url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=85');
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    padding:60px 20px;
+}
+
+.hero-content .tag{
+    display:inline-block;
+    background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.3);
+    color:white;
+    padding:9px 19px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:20px;
+}
+
+.hero-content h1{
+    font-family:'Playfair Display',serif;
+    font-size:55px;
+    color:white;
+    margin-bottom:14px;
+}
+
+.hero-content p{
+    color:rgba(255,255,255,.86);
+    font-size:15px;
+    max-width:580px;
+    line-height:1.8;
+    margin:auto;
+}
+
+/* LIVE TICKER */
+
+.live-bar{
+    background:#211b30;
+    color:white;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    height:48px;
+}
+
+.live-badge{
+    flex-shrink:0;
+    height:100%;
+    padding:0 24px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:var(--primary);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+    box-shadow:0 0 20px rgba(155,104,255,.6);
+}
+
+.live-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:white;
+    box-shadow:0 0 10px white;
+    animation:pulse 1.3s infinite;
+}
+
+@keyframes pulse{
+    50%{opacity:.35;}
+}
+
+.ticker{
+    overflow:hidden;
+    white-space:nowrap;
+    flex:1;
+}
+
+.ticker-track{
+    display:inline-block;
+    padding-left:100%;
+    animation:tickerMove 28s linear infinite;
+    font-size:13px;
+    color:#e9e0ff;
+}
+
+@keyframes tickerMove{
+    to{transform:translateX(-100%);}
+}
+
+/* SECTION INTRO */
+
+.section-heading{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-heading .small-title{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:12px;
+}
+
+.section-heading h2{
+    font-family:'Playfair Display',serif;
+    font-size:38px;
+    color:var(--dark);
+    margin-bottom:13px;
+}
+
+.section-heading p{
+    color:var(--text);
+    font-size:14px;
+    line-height:1.8;
+    max-width:600px;
+    margin:auto;
+}
+
+/* CONTACT SECTION */
+
+.contact-section{
+    padding:90px 0;
+}
+
+.contact-layout{
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    gap:30px;
+    align-items:stretch;
+}
+
+/* CONTACT INFO */
+
+.contact-info{
+    background:linear-gradient(145deg,#7952c8,#4f3297);
+    padding:40px 35px;
+    border-radius:22px;
+    color:white;
+    position:relative;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+}
+
+.contact-info::before,
+.contact-info::after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:50%;
+}
+
+.contact-info::before{
+    top:-100px;
+    right:-90px;
+}
+
+.contact-info::after{
+    bottom:-130px;
+    left:-90px;
+}
+
+.info-content{
+    position:relative;
+    z-index:2;
+}
+
+.contact-info h3{
+    font-family:'Playfair Display',serif;
+    font-size:28px;
+    margin-bottom:14px;
+}
+
+.contact-info>div>p{
+    color:rgba(255,255,255,.82);
+    font-size:13px;
+    line-height:1.8;
+    margin-bottom:35px;
+}
+
+.info-item{
+    display:flex;
+    align-items:center;
+    gap:17px;
+    margin:25px 0;
+}
+
+.info-icon{
+    width:48px;
+    height:48px;
+    flex-shrink:0;
+    border-radius:13px;
+    background:rgba(255,255,255,.16);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:18px;
+}
+
+.info-item h4{
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.info-item p,
+.info-item a{
+    font-size:12px;
+    color:rgba(255,255,255,.82);
+    line-height:1.7;
+    overflow-wrap:anywhere;
+}
+
+.social-links{
+    display:flex;
+    gap:11px;
+    margin-top:38px;
+}
+
+.social-links a{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.3s;
+}
+
+.social-links a:hover{
+    background:white;
+    color:var(--primary);
+    transform:translateY(-4px);
+}
+
+/* CONTACT FORM */
+
+.contact-form{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:40px;
+    box-shadow:var(--shadow);
+}
+
+.contact-form h3{
+    font-family:'Playfair Display',serif;
+    font-size:27px;
+    margin-bottom:9px;
+}
+
+.form-subtitle{
+    color:var(--text);
+    font-size:13px;
+    margin-bottom:28px;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.form-group{
+    margin-bottom:19px;
+}
+
+.form-group label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:9px;
+    color:var(--dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:14px 15px;
+    background:#fbfaff;
+    border:1px solid var(--border);
+    border-radius:10px;
+    outline:none;
+    font-size:13px;
+    color:var(--dark);
+    transition:.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(121,82,200,.09);
+}
+
+.form-group textarea{
+    height:135px;
+    resize:vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder{
+    color:#aaa3b5;
+}
+
+.submit-btn{
+    width:100%;
+    border:0;
+    padding:16px;
+    border-radius:11px;
+    background:var(--primary);
+    color:white;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    background:var(--primary-dark);
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(121,82,200,.22);
+}
+
+.form-message{
+    display:none;
+    margin-top:17px;
+    padding:13px;
+    border-radius:10px;
+    background:#edfff4;
+    color:#21834a;
+    font-size:13px;
+    line-height:1.6;
+}
+
+/* WHY CONTACT US */
+
+.benefits-section{
+    padding:0 0 90px;
+}
+
+.benefits-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.benefit-card{
+    background:white;
+    padding:30px 25px;
+    border:1px solid var(--border);
+    border-radius:17px;
+    text-align:center;
+    transition:.3s;
+}
+
+.benefit-card:hover{
+    transform:translateY(-7px);
+    box-shadow:var(--shadow);
+}
+
+.benefit-icon{
+    width:58px;
+    height:58px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:17px;
+    background:var(--purple-light);
+    color:var(--primary);
+    font-size:22px;
+    margin:0 auto 18px;
+}
+
+.benefit-card h3{
+    font-size:16px;
+    margin-bottom:10px;
+}
+
+.benefit-card p{
+    color:var(--text);
+    font-size:12px;
+    line-height:1.8;
+}
+
+/* FAQ */
+
+.faq-section{
+    padding:80px 0;
+    background:white;
+}
+
+.faq-container{
+    max-width:800px;
+    margin:auto;
+}
+
+.faq-item{
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:13px;
+    overflow:hidden;
+}
+
+.faq-question{
+    width:100%;
+    background:white;
+    border:0;
+    padding:19px 22px;
+    text-align:left;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    cursor:pointer;
+    color:var(--dark);
+    font-weight:700;
+    font-size:13px;
+}
+
+.faq-question i{
+    color:var(--primary);
+    transition:.3s;
+}
+
+.faq-answer{
+    display:none;
+    padding:0 22px 19px;
+    color:var(--text);
+    font-size:13px;
+    line-height:1.8;
+}
+
+.faq-item.open .faq-answer{
+    display:block;
+}
+
+.faq-item.open .faq-question i{
+    transform:rotate(180deg);
+}
+
+/* FOOTER */
+
+footer{
+    background:#211b30;
+    color:white;
+    padding:65px 0 0;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:35px;
+    padding-bottom:45px;
+}
+
+.footer-brand .logo{
+    color:white;
+    display:inline-block;
+    margin-bottom:16px;
+}
+
+.footer-brand p{
+    color:#aaa3b5;
+    font-size:13px;
+    line-height:1.9;
+    max-width:280px;
+}
+
+.footer-column h4{
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.footer-column a{
+    display:block;
+    color:#aaa3b5;
+    font-size:12px;
+    margin:13px 0;
+    transition:.3s;
+}
+
+.footer-column a:hover{
+    color:white;
+    padding-left:5px;
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.1);
+    padding:20px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    color:#aaa3b5;
+    font-size:11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+    .nav-links{
+        gap:17px;
+    }
+
+    .contact-layout{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:700px){
+    .navbar{
+        min-height:72px;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:72px;
+        left:0;
+        width:100%;
+        background:white;
+        padding:22px 5%;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+        border-bottom:1px solid var(--border);
+        box-shadow:var(--shadow);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .login-btn{
+        display:none;
+    }
+
+    .logo{
+        font-size:24px;
+    }
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .contact-section{
+        padding:65px 0;
+    }
+
+    .contact-form,
+    .contact-info{
+        padding:28px 22px;
+    }
+
+    .form-row{
+        grid-template-columns:1fr;
+        gap:0;
+    }
+
+    .section-heading h2{
+        font-size:31px;
+    }
+
+    .benefits-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+        gap:25px;
+    }
+
+    .footer-bottom{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+@media(max-width:420px){
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .nav-actions{
+        gap:7px;
+    }
+
+    .icon-btn{
+        width:37px;
+        height:37px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-circle circle-one"></div>
+<div class="background-circle circle-two"></div>
+
+<!-- HEADER -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">VELORA<span>.</span></a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <a href="login.html" class="icon-btn" title="Login">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+            <a href="cart.html" class="icon-btn" title="Shopping Cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+
+            
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="contact-hero">
+
+    <div class="hero-content">
+
+        <span class="tag">WE ARE HERE FOR YOU</span>
+
+        <h1>Get In Touch</h1>
+
+        <p>
+            Have a question, need assistance, or want to share your feedback?
+            We'd love to hear from you.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- LIVE BAR -->
+
+<div class="live-bar">
+
+    <div class="live-badge">
+        <span class="live-dot"></span>
+        LIVE
+    </div>
+
+    <div class="ticker">
+        <div class="ticker-track">
+            Welcome to VELORA — Your style, your choice, your experience.
+            &nbsp;&nbsp; ✦ &nbsp;&nbsp;
+            We're always happy to help you.
+            &nbsp;&nbsp; ✦ &nbsp;&nbsp;
+            Thank you for choosing VELORA.
+        </div>
+    </div>
+
+</div>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="small-title">CONTACT VELORA</div>
+            <h2>Let's Start a Conversation</h2>
+            <p>
+                Your questions and feedback matter to us.
+                Send us a message and we'll be happy to assist.
+            </p>
+        </div>
+
+        <div class="contact-layout">
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-info">
+
+                <div class="info-content">
+
+                    <h3>Contact Information</h3>
+
+                    <p>
+                        Feel free to reach out to us.
+                        We're always ready to help you with your shopping experience.
+                    </p>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email Address</h4>
+                            <a href="mailto:support@velora.com">support@velora.com</a>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Phone Number</h4>
+                            <p>Update your business phone number here</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>Update your business address here</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Monday - Saturday<br>9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CONTACT FORM -->
+
+            <div class="contact-form">
+
+                <h3>Send Us a Message</h3>
+
+                <p class="form-subtitle">
+                    Fill out the form below and share your thoughts with us.
+                </p>
+
+                <form id="contactForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="name">Your Name *</label>
+                            <input type="text" id="name" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <select id="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="Order Inquiry">Order Inquiry</option>
+                            <option value="Product Information">Product Information</option>
+                            <option value="Shipping & Delivery">Shipping & Delivery</option>
+                            <option value="Returns & Refunds">Returns & Refunds</option>
+                            <option value="General Question">General Question</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea id="message" placeholder="Write your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Send Message &nbsp; <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                    <div class="form-message" id="formMessage" role="status">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Your message has been validated. Firebase integration is required to send it to VELORA.
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BENEFITS -->
+
+<section class="benefits-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="small-title">OUR PROMISE</div>
+            <h2>Why Connect With Us?</h2>
+            <p>We believe great customer service makes every shopping experience better.</p>
+        </div>
+
+        <div class="benefits-grid">
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <h3>Customer Support</h3>
+                <p>We're here to help with your questions and shopping-related concerns.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <h3>Customer First</h3>
+                <p>Your satisfaction and feedback are important parts of our journey.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+                <h3>Easy Communication</h3>
+                <p>We aim to make getting in touch with VELORA simple and convenient.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="faq-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="small-title">NEED HELP?</div>
+            <h2>Frequently Asked Questions</h2>
+            <p>Find quick answers to some common questions.</p>
+        </div>
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How can I place an order?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Visit our Shop page, choose your products, add them to your cart,
+                    and follow the checkout process.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How can I contact customer support?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    You can use the contact form on this page or reach out through
+                    the contact details listed above.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I ask about a product before ordering?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Yes. Select Product Information in the contact form and
+                    write your question.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How can I get help with an existing order?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Choose Order Inquiry in the contact form and include your
+                    order details in the message.
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">VELORA<span>.</span></a>
+                <p>
+                    Discover a better shopping experience with VELORA.
+                    Quality, style, and customer satisfaction are at the heart of what we do.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Customer Care</h4>
+                <a href="contact.html">Contact Support</a>
+                <a href="cart.html">My Cart</a>
+                <a href="login.html">My Account</a>
+                <a href="shop.html">Browse Products</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Information</h4>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html">Help Center</a>
+                <a href="contact.html">FAQs</a>
+                <a href="index.html">Our Store</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> VELORA. All Rights Reserved.</p>
+            <p>Designed with <i class="fa-solid fa-heart" style="color:#b995ff"></i> for a better shopping experience.</p>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+/* MOBILE MENU */
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function(){
+    navLinks.classList.toggle("show");
+
+    const icon = menuToggle.querySelector("i");
+
+    if(navLinks.classList.contains("show")){
+        icon.classList.replace("fa-bars","fa-xmark");
+    }else{
+        icon.classList.replace("fa-xmark","fa-bars");
+    }
+});
+
+/* CART COUNTER */
+function updateCartCount(){
+    let cart = [];
+
+    try{
+        cart = JSON.parse(localStorage.getItem("veloraCart")) || [];
+    }catch(error){
+        cart = [];
+    }
+
+    const total = cart.reduce((sum,item)=>{
+        return sum + (Number(item.quantity) || 0);
+    },0);
+
+    document.getElementById("cartCount").textContent = total;
+}
+
+updateCartCount();
+window.addEventListener("storage",updateCartCount);
+
+/* CONTACT FORM - SAVE TO ADMIN DASHBOARD */
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit",function(event){
+    event.preventDefault();
+
+    if(!contactForm.checkValidity()){
+        contactForm.reportValidity();
+        return;
+    }
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value.trim();
+
+    if(!name || !email || !subject || !message){
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    const newMessage = {
+        id: "MSG-" + Date.now(),
+        name: name,
+        email: email,
+        subject: subject,
+        message: message,
+        isRead: false,
+        createdAt: new Date().toISOString()
+    };
+
+    try{
+        let messages = [];
+
+        const savedMessages = localStorage.getItem("veloraMessages");
+
+        if(savedMessages){
+            messages = JSON.parse(savedMessages);
+
+            if(!Array.isArray(messages)){
+                messages = [];
+            }
+        }
+
+        /* Add newest message at the beginning */
+        messages.unshift(newMessage);
+
+        /* Save messages for admin dashboard */
+        localStorage.setItem("veloraMessages",JSON.stringify(messages));
+
+        formMessage.innerHTML =
+            '<i class="fa-solid fa-circle-check"></i> ' +
+            'Thank you, ' + escapeMessage(name) +
+            '! Your message has been sent successfully.';
+
+        formMessage.style.display = "block";
+        formMessage.style.background = "#edfff4";
+        formMessage.style.color = "#21834a";
+
+        contactForm.reset();
+
+        formMessage.scrollIntoView({
+            behavior:"smooth",
+            block:"nearest"
+        });
+
+    }catch(error){
+        alert("Message could not be saved. Please try again.");
+        console.error("VELORA message error:",error);
+    }
+});
+
+/* Safely display customer name */
+function escapeMessage(value){
+    return String(value).replace(/[&<>"']/g,function(char){
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        }[char];
+    });
+}
+
+/* FAQ ACCORDION */
+document.querySelectorAll(".faq-question").forEach(button=>{
+    button.addEventListener("click",function(){
+        const currentItem = this.parentElement;
+
+        document.querySelectorAll(".faq-item").forEach(item=>{
+            if(item !== currentItem){
+                item.classList.remove("open");
+            }
+        });
+
+        currentItem.classList.toggle("open");
+    });
+});
+
+/* CURRENT YEAR */
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+
+</body>
+</html>
